@@ -1,0 +1,53 @@
+/* papilo/CMakeConfig.hpp, written by the configure script of ThirdParty-Papilo
+   in place of the one PaPILO's CMake build generates from
+   src/papilo/CMakeConfig.hpp.in. */
+
+#ifndef _PAPILO_CMAKE_CONFIG_HPP_
+#define _PAPILO_CMAKE_CONFIG_HPP_
+
+/* Define if PaPILO uses __float128 (not supported by this build) */
+#undef PAPILO_HAVE_FLOAT128
+
+/* Define if PaPILO uses GMP (not supported by this build) */
+#undef PAPILO_HAVE_GMP
+
+/* Define if the PaPILO command line is available (not built here) */
+#undef PAPILO_COMMAND_LINE_AVAILABLE
+
+/* Define if Boost serialization is available (not supported by this build) */
+#undef PAPILO_SERIALIZATION_AVAILABLE
+
+/* Define if LUSOL is available (not supported by this build) */
+#undef PAPILO_HAVE_LUSOL
+
+/* Define if PaPILO uses std::unordered_map */
+#undef PAPILO_USE_STANDARD_HASHMAP
+
+/* Define if Boost iostreams with zlib is available (not supported by this build) */
+#undef PAPILO_USE_BOOST_IOSTREAMS_WITH_ZLIB
+
+/* Define if Boost iostreams with bzip2 is available (not supported by this build) */
+#undef PAPILO_USE_BOOST_IOSTREAMS_WITH_BZIP2
+
+/* Define if the git hash is known (not for a release tarball) */
+#undef PAPILO_GITHASH_AVAILABLE
+
+/* Define if PaPILO uses TBB */
+#undef PAPILO_TBB
+
+/* PaPILO major version */
+#undef PAPILO_VERSION_MAJOR
+
+/* PaPILO minor version */
+#undef PAPILO_VERSION_MINOR
+
+/* PaPILO patch version */
+#undef PAPILO_VERSION_PATCH
+
+/* PaPILO tweak version */
+#undef PAPILO_VERSION_TWEAK
+
+/* PaPILO API version */
+#undef PAPILO_API_VERSION
+
+#endif

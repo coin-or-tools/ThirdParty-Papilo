@@ -1,0 +1,52 @@
+#!/bin/sh
+
+# Set the following to the PaPILO version to build.
+papilo_ver=3.0.2
+
+set -e
+
+wgetcount=`which wget 2>/dev/null | wc -l`
+if test ! $wgetcount = 1; then
+  curlcount=`which curl 2>/dev/null | wc -l`
+  if test ! $curlcount = 1; then
+    fetchcount=`which fetch 2>/dev/null | wc -l`
+    if test ! $fetchcount = 1; then
+      echo "None of the utilities, wget, curl, or fetch found in PATH. Cannot download source."
+      exit -1
+    else
+      wgetcmd=fetch
+    fi
+  else
+    wgetcmd="curl -L -o"
+  fi
+else
+  wgetcmd="wget -O"
+fi
+
+echo " "
+echo "Running script for downloading the source code for PaPILO $papilo_ver"
+echo " "
+
+rm -f papilo-${papilo_ver}.tar.gz
+
+echo "Downloading the source code from github.com/scipopt/papilo..."
+if $wgetcmd papilo-${papilo_ver}.tar.gz https://github.com/scipopt/papilo/archive/refs/tags/v${papilo_ver}.tar.gz ;
+then
+  echo "Download finished."
+else
+  echo "Download failed...exiting"
+  exit 1
+fi
+
+echo "Unpacking the source code..."
+gunzip -c papilo-${papilo_ver}.tar.gz | tar xf -
+
+echo "Deleting the tar file..."
+rm papilo-${papilo_ver}.tar.gz
+
+rm -rf papilo
+mv papilo-${papilo_ver} papilo
+
+echo " "
+echo "Done downloading the source code for PaPILO."
+echo " "

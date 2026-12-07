@@ -1,0 +1,15 @@
+@COIN_RELOCATABLE_FALSE@prefix=@prefix@
+@COIN_RELOCATABLE_TRUE@prefix=${pcfiledir}/../..
+exec_prefix=@exec_prefix@
+libdir=@libdir@
+includedir=@includedir@/coin-or
+
+Name: Papilo
+Description: PaPILO, Parallel Presolve for Integer and Linear Optimization
+URL: @PACKAGE_URL@
+Version: @PAPILO_VERSION@
+Cflags: -I${includedir} @BOOST_CFLAGS@ @TBB_CFLAGS@
+@COIN_STATIC_BUILD_FALSE@Libs: -L${libdir} -lcoinpapilo @TBB_LFLAGS@
+@COIN_STATIC_BUILD_FALSE@Requires.private: @PAPILO_PCFILES@
+@COIN_STATIC_BUILD_TRUE@Libs: -L${libdir} -lcoinpapilo @PAPILO_LFLAGS_NOPC@
+@COIN_STATIC_BUILD_TRUE@Requires: @PAPILO_PCFILES@

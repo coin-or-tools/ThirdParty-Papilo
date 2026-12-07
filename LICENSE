@@ -1,0 +1,7 @@
+The build files in this project (configure.ac, Makefile.am, get.Papilo,
+coinpapilo.pc.in, CMakeConfig.hpp.in and the files generated from them) are
+distributed under the Eclipse Public License 2.0
+(https://www.eclipse.org/legal/epl-2.0/).
+
+PaPILO itself, which get.Papilo downloads into the papilo directory, is
+distributed under the Apache License 2.0; see papilo/LICENSE.

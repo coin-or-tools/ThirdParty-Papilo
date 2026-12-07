@@ -1,0 +1,16 @@
+# the PaPILO source, from get.Papilo
+/papilo/
+# build products
+/build*/
+autom4te.cache/
+config.log
+config.status
+libtool
+Makefile
+coinpapilo.pc
+coinpapilo-uninstalled.pc
+*.lo
+*.la
+.libs/
+.deps/
+*~
