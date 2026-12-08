@@ -11,6 +11,13 @@ PaPILO is developed at Zuse Institute Berlin and distributed under the
 Apache License 2.0. The build files in this project are distributed under
 the Eclipse Public License 2.0.
 
+## PaPILO version
+
+`get.Papilo` downloads a commit of PaPILO's main branch, which will become
+release 3.0.3, rather than release 3.0.2. Release 3.0.2 has bugs that main
+fixes, some of which give wrong reductions. One of them shows only with TBB
+and more than one thread. The commit is set at the top of `get.Papilo`.
+
 ## Dependencies
 
 - A C++14 compiler.

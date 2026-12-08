@@ -1,7 +1,14 @@
 #!/bin/sh
 
-# Set the following to the PaPILO version to build.
-papilo_ver=3.0.2
+# The PaPILO source to build: a commit of PaPILO's main branch, or a release
+# tag such as v3.0.3.
+#
+# This is main as of 2026-12-08 (version 3.0.3, not yet released). Release
+# 3.0.2 has bugs that main fixes, some of which give wrong reductions. One of
+# them shows only with TBB and more than one thread: 3.0.2 then reduces p0201
+# (MIPLIB 3) to a problem whose optimum is 7665 instead of 7615 (fixed by
+# ac66f2a9). Use v3.0.3 once it is released.
+papilo_ref=9a79a9add17f6abc6d3c0f1d05d23f40d68a5c4c
 
 set -e
 
@@ -24,13 +31,13 @@ else
 fi
 
 echo " "
-echo "Running script for downloading the source code for PaPILO $papilo_ver"
+echo "Running script for downloading the source code for PaPILO ($papilo_ref)"
 echo " "
 
-rm -f papilo-${papilo_ver}.tar.gz
+rm -f papilo-src.tar.gz
 
 echo "Downloading the source code from github.com/scipopt/papilo..."
-if $wgetcmd papilo-${papilo_ver}.tar.gz https://github.com/scipopt/papilo/archive/refs/tags/v${papilo_ver}.tar.gz ;
+if $wgetcmd papilo-src.tar.gz https://github.com/scipopt/papilo/archive/${papilo_ref}.tar.gz ;
 then
   echo "Download finished."
 else
@@ -38,14 +45,23 @@ else
   exit 1
 fi
 
+# GitHub names the top directory after the project and the tag or commit
+# (papilo-3.0.3, papilo-<commit>)
+topdir=`gunzip -c papilo-src.tar.gz | tar tf - | grep / | head -1 | sed -e 's,/.*,,'`
+if test -z "$topdir" ; then
+  echo "Cannot find the top directory in the tar file...exiting"
+  exit 1
+fi
+
 echo "Unpacking the source code..."
-gunzip -c papilo-${papilo_ver}.tar.gz | tar xf -
+rm -rf "$topdir"
+gunzip -c papilo-src.tar.gz | tar xf -
 
 echo "Deleting the tar file..."
-rm papilo-${papilo_ver}.tar.gz
+rm papilo-src.tar.gz
 
 rm -rf papilo
-mv papilo-${papilo_ver} papilo
+mv "$topdir" papilo
 
 echo " "
 echo "Done downloading the source code for PaPILO."
